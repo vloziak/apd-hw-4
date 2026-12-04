@@ -16,6 +16,7 @@ rejected or revised.
 | 2026-12-04 | **Root-cause investigation: simulator touch cancellation.** Claude Code added temporary touch-event logging to investigate why UI tests intermittently failed despite correct button coordinates. | I asked the agent to determine whether the problem came from my implementation or the test environment. The logs showed that the touch reached `cat.retry`, but iOS cancelled it through `_UISystemGestureGateGestureRecognizer` before the button action fired. We compared two iPhone 17 simulators: iOS 26.1 passed 5/5 attempts with normal touch completion, while iOS 26.5 failed only on the first attempt after boot and then passed 5 attempts. The evidence pointed to a simulator interaction issue rather than an application logic bug. I accepted this conclusion provisionally and asked the agent to remove the temporary debugging code afterward. | Touch logs: `phase=4` (cancelled) on iOS 26.5; `phase=3` (ended) and `RETRY tapped` on iOS 26.1; iteration results |
 | 2026-12-04 | **Crash diagnosis and concurrency-related fix.** Claude Code analyzed a recurring macOS "Catinder unexpectedly quit" dialog and inspected the corresponding crash report. | I initially reported the crash dialog without knowing whether it came from normal app usage or automated testing. The agent traced it to a unit test running on the iPhone 17 simulator with iOS 26.1. The crash occurred when `BreedFilterStore` was destroyed, inside `swift_task_deinitOnExecutorMainActorBackDeploy`, with the error `pointer being freed was not allocated`. We connected this to default main actor isolation, the iOS 18 minimum deployment target, and the simulator runtime. I accepted the change to make both stores `nonisolated final class`. A previous attempt to change the test fixtures to computed `milo`, `luna`, and `leo` properties did not resolve the issue, so that change was reverted. | `.ips` crash report and stack trace; 17 unit tests passed on iOS 26.1 without a crash |
 | 2026-12-04 | **Post-fix regression testing and resource investigation.** Claude Code reran the complete README test command after the `nonisolated` change. | The run again passed 35 of 36 tests, including all 17 unit tests. This time `testRemoveThenSaveAgainAppendsToEnd` failed when tapping Luna's trash button at (342, 264). The failure showed that the lost-touch problem was not limited to the first interaction after simulator startup. We investigated the host environment and found approximately 60 MB of free memory and a system load average of 13–18. I documented the possibility that resource pressure contributes to intermittent simulator failures. The next verification step is to run the suite in CI rather than treating a single local run as definitive. | Full run: 35 passed, 1 failed; recording frames; `vm_stat` and `uptime` output |
+| 2026-12-04 | **CI verification.** I pushed the commit to GitHub and the provided workflow ran the README test command on a clean runner. | All 36 tests passed in CI: 17 unit tests and 19 UI tests. This includes the UI tests that sometimes lost a tap locally, so I accepted the conclusion that the local failures came from the overloaded simulator and not from the app logic. I added the CI link to the final review. | CI run 47403565791: `** TEST SUCCEEDED **`, 36/36 passed |
 
 ## Final review
 
@@ -68,10 +69,16 @@ One UI test failed because the simulator cancelled a touch interaction. The same
 
 ### 4. CI verification
 
-**CI URL/status:** To be added after pushing the final commit.
+**CI URL/status:** passed. https://github.com/vloziak/apd-hw-4/actions/runs/47403565791 (commit `0b5a6c5ada1376008e672f0f1b7ad0417ae1b49a`).
+
+- Unit tests: 17/17 passed.
+- UI tests: 19/19 passed.
+- Total: 36/36 passed, `** TEST SUCCEEDED **`.
+
+The only annotation warning is GitHub's notice that `actions/checkout@v4` targets the deprecated Node.js 20. It is part of the provided workflow, not the app.
 
 ### 5. Known limitations and remaining risks
 
-- **Local test environment:** the Mac has 8 GB of memory and showed approximately 60 MB of free memory during the last investigation. UI automation occasionally loses touch events, potentially due to simulator instability or resource pressure. This remains to be verified in CI.
+- **Local test environment:** the Mac has 8 GB of memory and showed approximately 60 MB of free memory during the last investigation. UI automation occasionally loses touch events, potentially due to simulator instability or resource pressure. The clean CI run passed all 19 UI tests, which supports this explanation.
 - **Filter behavior during loading:** when the user changes the filter while a request is pending, the outdated response is ignored and a new request is made using the selected filter.
-- **Final verification:** the complete test suite still needs a clean successful run in CI before submission.
+- **Final verification:** the complete test suite passed in CI (36/36).
