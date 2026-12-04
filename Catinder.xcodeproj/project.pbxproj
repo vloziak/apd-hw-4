@@ -6,9 +6,6 @@
 	objectVersion = 77;
 	objects = {
 
-/* Begin PBXBuildFile section */
-/* End PBXBuildFile section */
-
 /* Begin PBXContainerItemProxy section */
 		A4A65BD8307F60F200D6717F /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -27,6 +24,11 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		5BAC839430C306B600D62016 /* AGENT_WORKLOG.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = AGENT_WORKLOG.md; sourceTree = "<group>"; };
+		5BAC839530C306C100D62016 /* PLAN.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = PLAN.md; sourceTree = "<group>"; };
+		5BAC839630C306D300D62016 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		5BAC839730C306D300D62016 /* SUBMISSION.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = SUBMISSION.md; sourceTree = "<group>"; };
+		5BAC839830C306D300D62016 /* TASKS_AND_GRADES.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = TASKS_AND_GRADES.md; sourceTree = "<group>"; };
 		A4A65BCA307F60EF00D6717F /* Catinder.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Catinder.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A4A65BD7307F60F200D6717F /* CatinderTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CatinderTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A4A65BE1307F60F200D6717F /* CatinderUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CatinderUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -78,6 +80,11 @@
 		A4A65BC1307F60EF00D6717F = {
 			isa = PBXGroup;
 			children = (
+				5BAC839430C306B600D62016 /* AGENT_WORKLOG.md */,
+				5BAC839530C306C100D62016 /* PLAN.md */,
+				5BAC839630C306D300D62016 /* README.md */,
+				5BAC839730C306D300D62016 /* SUBMISSION.md */,
+				5BAC839830C306D300D62016 /* TASKS_AND_GRADES.md */,
 				A4A65BCC307F60EF00D6717F /* Catinder */,
 				A4A65BDA307F60F200D6717F /* CatinderTests */,
 				A4A65BE4307F60F200D6717F /* CatinderUITests */,
@@ -583,10 +590,6 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
-
-
-
-
 	};
 	rootObject = A4A65BC2307F60EF00D6717F /* Project object */;
 }
